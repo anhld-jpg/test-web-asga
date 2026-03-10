@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ưu Đãi Giảm Giá - Voucher Chiết Khấu</title>
+    <meta name="description" content="Nhận mã giảm giá voucher chiết khấu 10% khi điền thông tin. Áp dụng tại nhiều cửa hàng.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6C3CE1;
+            --primary-light: #8B5CF6;
+            --primary-dark: #5B21B6;
+            --accent: #F59E0B;
+            --accent-light: #FBBF24;
+            --success: #10B981;
+            --success-light: #34D399;
+            --bg-dark: #0F0A1E;
+            --bg-card: rgba(255, 255, 255, 0.06);
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --shadow-glow: 0 0 40px rgba(108, 60, 225, 0.3);
+            --radius: 16px;
+            --radius-sm: 10px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ========== ANIMATED BACKGROUND ========== */
+        .bg-gradient {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(108, 60, 225, 0.25) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 90%, rgba(245, 158, 11, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 50% 50%, rgba(16, 185, 129, 0.08) 0%, transparent 60%),
+                var(--bg-dark);
+        }
+
+        .bg-gradient::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(1px 1px at 10% 20%, rgba(255,255,255,0.15), transparent),
+                radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.1), transparent),
+                radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.12), transparent),
+                radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.08), transparent),
+                radial-gradient(1.5px 1.5px at 50% 10%, rgba(255,255,255,0.18), transparent),
+                radial-gradient(1px 1px at 15% 85%, rgba(255,255,255,0.1), transparent);
+            animation: twinkle 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* ========== OVERLAY / POPUP ========== */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        .overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .popup {
+            background: linear-gradient(135deg, rgba(30, 20, 60, 0.95), rgba(20, 15, 45, 0.98));
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: var(--shadow-glow), 0 25px 50px rgba(0,0,0,0.4);
+            transform: translateY(0) scale(1);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .popup::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--success));
+        }
+
+        .overlay.hidden .popup {
+            transform: translateY(30px) scale(0.95);
+        }
+
+        .popup-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            box-shadow: 0 8px 24px rgba(108, 60, 225, 0.4);
+        }
+
+        .popup h2 {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            background: linear-gradient(135deg, var(--text-primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .popup .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group label .required {
+            color: #F87171;
+            margin-left: 2px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            background: rgba(108, 60, 225, 0.08);
+            box-shadow: 0 0 0 3px rgba(108, 60, 225, 0.15);
+        }
+
+        .form-group input.error {
+            border-color: #F87171;
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+        }
+
+        .error-msg {
+            font-size: 12px;
+            color: #F87171;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .form-group input.error + .error-msg {
+            display: block;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-submit:hover::before {
+            opacity: 1;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(108, 60, 225, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .btn-submit span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== VOUCHER DISPLAY ========== */
+        .voucher-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1001;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .voucher-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .voucher-card {
+            background: linear-gradient(145deg, #1a0f3c, #0d0826);
+            border: 1px solid rgba(108, 60, 225, 0.3);
+            border-radius: 20px;
+            padding: 0;
+            max-width: 400px;
+            width: 100%;
+            overflow: hidden;
+            transform: scale(0.8) translateY(40px);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 60px rgba(108, 60, 225, 0.3), 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .voucher-overlay.show .voucher-card {
+            transform: scale(1) translateY(0);
+        }
+
+        .voucher-header {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 24px;
+            text-align: center;
+            position: relative;
+        }
+
+        .voucher-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 10px solid var(--accent);
+        }
+
+        .voucher-badge {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .voucher-percent {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 4px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .voucher-percent span {
+            font-size: 28px;
+            vertical-align: super;
+        }
+
+        .voucher-label {
+            font-size: 16px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .voucher-body {
+            padding: 28px 24px;
+            text-align: center;
+        }
+
+        .voucher-code-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+
+        .voucher-code {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: var(--accent);
+            background: rgba(245, 158, 11, 0.1);
+            border: 2px dashed rgba(245, 158, 11, 0.3);
+            border-radius: var(--radius-sm);
+            padding: 14px 20px;
+            margin-bottom: 16px;
+            user-select: all;
+        }
+
+        .voucher-customer {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .voucher-customer strong {
+            color: var(--text-primary);
+        }
+
+        .voucher-instructions {
+            background: rgba(16, 185, 129, 0.08);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            margin-bottom: 20px;
+        }
+
+        .voucher-instructions p {
+            font-size: 13px;
+            color: var(--success-light);
+            line-height: 1.5;
+        }
+
+        .voucher-instructions p::before {
+            content: '📸 ';
+        }
+
+        .btn-close-voucher {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-close-voucher:hover {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 16px 60px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 0 32px;
+        }
+
+        .header-logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+            box-shadow: 0 8px 32px rgba(108, 60, 225, 0.4);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff, var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .stat-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            padding: 16px 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 2px;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-title .icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .section-title h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .section-title .count {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-muted);
+            background: var(--glass-bg);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Location cards */
+        .locations-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .location-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .location-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+
+        .location-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .location-icon.restaurant {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.05));
+        }
+
+        .location-icon.cafe {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(168, 85, 247, 0.05));
+        }
+
+        .location-icon.shop {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.05));
+        }
+
+        .location-icon.spa {
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.05));
+        }
+
+        .location-icon.gym {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
+        }
+
+        .location-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .location-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .location-address {
+            font-size: 13px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .location-discount {
+            flex-shrink: 0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .discount-10 {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.05));
+            color: var(--accent);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .discount-5 {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(16, 185, 129, 0.05));
+            color: var(--success-light);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s ease;
+        }
+
+        .floating-cta.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .btn-get-voucher {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(108, 60, 225, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .btn-get-voucher:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(108, 60, 225, 0.6);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 0 20px;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        .delay-4 { animation-delay: 0.4s; opacity: 0; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 480px) {
+            .popup {
+                padding: 28px 20px;
+            }
+
+            .popup h2 {
+                font-size: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+
+            .stat-item {
+                padding: 12px 8px;
+            }
+
+            .stat-value {
+                font-size: 18px;
+            }
+
+            .location-card {
+                padding: 14px 16px;
+                gap: 12px;
+            }
+
+            .location-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+
+            .voucher-percent {
+                font-size: 44px;
+            }
+
+            .voucher-code {
+                font-size: 22px;
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+
+    <!-- ========== POPUP FORM ========== -->
+    <div class="overlay" id="formOverlay">
+        <div class="popup">
+            <div class="popup-icon">🎁</div>
+            <h2>Nhận Voucher Giảm 10%</h2>
+            <p class="subtitle">Điền thông tin bên dưới để nhận mã giảm giá<br>áp dụng cho lần mua hàng tiếp theo!</p>
+
+            <form id="customerForm" novalidate>
+                <div class="form-group">
+                    <label>Họ và tên <span class="required">*</span></label>
+                    <input type="text" id="fullName" placeholder="Nguyễn Văn A" required autocomplete="name">
+                    <div class="error-msg">Vui lòng nhập họ tên</div>
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại <span class="required">*</span></label>
+                    <input type="tel" id="phone" placeholder="0912 345 678" required autocomplete="tel">
+                    <div class="error-msg">Vui lòng nhập số điện thoại hợp lệ</div>
+                </div>
+                <div class="form-group">
+                    <label>Địa chỉ <span class="required">*</span></label>
+                    <input type="text" id="address" placeholder="123 Đường ABC, Quận XYZ" required autocomplete="street-address">
+                    <div class="error-msg">Vui lòng nhập địa chỉ</div>
+                </div>
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <span>🎉 Nhận Voucher Ngay</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== VOUCHER DISPLAY ========== -->
+    <div class="voucher-overlay" id="voucherOverlay">
+        <div class="voucher-card">
+            <div class="voucher-header">
+                <div class="voucher-badge">✨ Voucher Ưu Đãi</div>
+                <div class="voucher-percent">10<span>%</span></div>
+                <div class="voucher-label">Giảm giá cho lần mua tiếp theo</div>
+            </div>
+            <div class="voucher-body">
+                <div class="voucher-code-label">Mã voucher của bạn</div>
+                <div class="voucher-code" id="voucherCode">---</div>
+                <div class="voucher-customer" id="voucherCustomer"></div>
+                <div class="voucher-instructions">
+                    <p>Chụp màn hình để lưu mã. Khi đến cửa hàng, đưa ảnh chụp cho nhân viên để được xác nhận giảm giá.</p>
+                </div>
+                <button class="btn-close-voucher" id="closeVoucher">Xem danh sách cửa hàng áp dụng →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="container">
+        <header class="header animate-in">
+            <div class="header-logo">🏷️</div>
+            <h1>Chương Trình Ưu Đãi</h1>
+            <p>Nhận voucher chiết khấu khi mua hàng tại các cửa hàng liên kết</p>
+        </header>
+
+        <div class="stats-bar animate-in delay-1">
+            <div class="stat-item">
+                <div class="stat-value" id="locationCount">0</div>
+                <div class="stat-label">Cửa hàng</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">10%</div>
+                <div class="stat-label">Giảm tối đa</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">∞</div>
+                <div class="stat-label">Số lần dùng</div>
+            </div>
+        </div>
+
+        <div class="animate-in delay-2">
+            <div class="section-title">
+                <div class="icon">📍</div>
+                <h2>Cửa hàng áp dụng</h2>
+                <span class="count" id="locationCountBadge">0 địa điểm</span>
+            </div>
+
+            <div class="locations-grid" id="locationsGrid">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+
+        <footer class="footer animate-in delay-3">
+            <p>Voucher có giá trị trong 30 ngày kể từ ngày nhận.<br>Không áp dụng đồng thời với các chương trình khuyến mãi khác.</p>
+        </footer>
+    </div>
+
+    <!-- Floating CTA -->
+    <div class="floating-cta" id="floatingCTA">
+        <button class="btn-get-voucher" id="btnGetVoucher">
+            🎁 Nhận Voucher Giảm Giá
+        </button>
+    </div>
+
+    <script>
+        // =============================================
+        // CẤU HÌNH DANH SÁCH ĐỊA ĐIỂM
+        // Thay đổi danh sách này để cập nhật cửa hàng
+        // =============================================
+        const LOCATIONS = [
+            {
+                name: "Nhà hàng Phố Xưa",
+                address: "45 Nguyễn Huệ, Quận 1, TP.HCM",
+                discount: 10,
+                type: "restaurant",
+                icon: "🍜"
+            },
+            {
+                name: "Café The Morning",
+                address: "12 Lê Lợi, Quận 3, TP.HCM",
+                discount: 5,
+                type: "cafe",
+                icon: "☕"
+            },
+            {
+                name: "Thời trang Bella",
+                address: "78 Trần Hưng Đạo, Quận 5, TP.HCM",
+                discount: 10,
+                type: "shop",
+                icon: "👗"
+            },
+            {
+                name: "Spa & Wellness Lam Viên",
+                address: "234 Võ Văn Tần, Quận 3, TP.HCM",
+                discount: 5,
+                type: "spa",
+                icon: "💆"
+            },
+            {
+                name: "Fitness Center Vũ Gym",
+                address: "56 Hai Bà Trưng, Quận 1, TP.HCM",
+                discount: 10,
+                type: "gym",
+                icon: "💪"
+            },
+            {
+                name: "Bakery Sweet Home",
+                address: "90 Pasteur, Quận 1, TP.HCM",
+                discount: 5,
+                type: "restaurant",
+                icon: "🧁"
+            },
+            {
+                name: "Điện tử Smart Tech",
+                address: "101 Cách Mạng Tháng 8, Quận 10, TP.HCM",
+                discount: 10,
+                type: "shop",
+                icon: "📱"
+            },
+            {
+                name: "Nhà sách Tri Thức",
+                address: "33 Nguyễn Thị Minh Khai, Quận 1, TP.HCM",
+                discount: 5,
+                type: "shop",
+                icon: "📚"
+            }
+        ];
+
+        // =============================================
+        // RENDER LOCATIONS
+        // =============================================
+        function renderLocations() {
+            const grid = document.getElementById('locationsGrid');
+            grid.innerHTML = LOCATIONS.map(loc => `
+                <div class="location-card">
+                    <div class="location-icon ${loc.type}">
+                        ${loc.icon}
+                    </div>
+                    <div class="location-info">
+                        <div class="location-name">${loc.name}</div>
+                        <div class="location-address">${loc.address}</div>
+                    </div>
+                    <div class="location-discount discount-${loc.discount}">
+                        -${loc.discount}%
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('locationCount').textContent = LOCATIONS.length;
+            document.getElementById('locationCountBadge').textContent = `${LOCATIONS.length} địa điểm`;
+        }
+
+        // =============================================
+        // GENERATE VOUCHER CODE
+        // =============================================
+        function generateVoucherCode() {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = 'VCR-';
+            for (let i = 0; i < 6; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return code;
+        }
+
+        // =============================================
+        // FORM VALIDATION
+        // =============================================
+        function validateForm() {
+            const name = document.getElementById('fullName');
+            const phone = document.getElementById('phone');
+            const address = document.getElementById('address');
+            let valid = true;
+
+            // Name validation
+            if (!name.value.trim()) {
+                name.classList.add('error');
+                valid = false;
+            } else {
+                name.classList.remove('error');
+            }
+
+            // Phone validation (Vietnamese phone)
+            const phoneRegex = /^(0|\+84)(3|5|7|8|9)[0-9]{8}$/;
+            const cleanPhone = phone.value.replace(/[\s\-\.]/g, '');
+            if (!phoneRegex.test(cleanPhone)) {
+                phone.classList.add('error');
+                valid = false;
+            } else {
+                phone.classList.remove('error');
+            }
+
+            // Address validation
+            if (!address.value.trim()) {
+                address.classList.add('error');
+                valid = false;
+            } else {
+                address.classList.remove('error');
+            }
+
+            return valid;
+        }
+
+        // =============================================
+        // FORM SUBMIT
+        // =============================================
+        document.getElementById('customerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) return;
+
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const code = generateVoucherCode();
+
+            // Hide form popup
+            document.getElementById('formOverlay').classList.add('hidden');
+
+            // Show voucher
+            setTimeout(() => {
+                document.getElementById('voucherCode').textContent = code;
+                document.getElementById('voucherCustomer').innerHTML =
+                    `Khách hàng: <strong>${name}</strong><br>SĐT: ${phone}`;
+                document.getElementById('voucherOverlay').classList.add('show');
+            }, 300);
+
+            // Save to console (in real app, send to server)
+            console.log('📋 Thông tin khách hàng:', { name, phone, address, code });
+        });
+
+        // Remove error on input
+        document.querySelectorAll('.form-group input').forEach(input => {
+            input.addEventListener('input', () => input.classList.remove('error'));
+        });
+
+        // =============================================
+        // CLOSE VOUCHER
+        // =============================================
+        document.getElementById('closeVoucher').addEventListener('click', function() {
+            document.getElementById('voucherOverlay').classList.remove('show');
+        });
+
+        // =============================================
+        // FLOATING CTA (show after form closed, no voucher)
+        // =============================================
+        document.getElementById('btnGetVoucher').addEventListener('click', function() {
+            document.getElementById('formOverlay').classList.remove('hidden');
+        });
+
+        // Show floating CTA when overlay is hidden and voucher is closed
+        const observer = new MutationObserver(() => {
+            const formHidden = document.getElementById('formOverlay').classList.contains('hidden');
+            const voucherHidden = !document.getElementById('voucherOverlay').classList.contains('show');
+            const cta = document.getElementById('floatingCTA');
+
+            if (formHidden && voucherHidden) {
+                cta.classList.add('show');
+            } else {
+                cta.classList.remove('show');
+            }
+        });
+
+        observer.observe(document.getElementById('formOverlay'), { attributes: true });
+        observer.observe(document.getElementById('voucherOverlay'), { attributes: true });
+
+        // =============================================
+        // INIT
+        // =============================================
+        renderLocations();
+    </script>
+</body>
+</html>
